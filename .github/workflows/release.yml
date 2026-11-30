@@ -38,6 +38,8 @@ jobs:
         with:
           factorio-username: ${{ vars.FACTORIO_USERNAME }}
           factorio-token: ${{ secrets.FACTORIO_PLAYER_TOKEN }}
+          # The helper needs a mod that defines the air purifier; Krastorio 2 is the one released for Factorio 2.1.
+          extra-mods: Krastorio2
 
   release:
     name: release
