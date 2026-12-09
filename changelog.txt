@@ -1,18 +1,8 @@
 ---------------------------------------------------------------------------------------------------
-Version: 2.2.2
-Date: 2026-12-08
-  Info:
-    - Re-release of 2.2.1, whose upload to the mod portal failed.
----------------------------------------------------------------------------------------------------
-Version: 2.2.1
-Date: 2026-12-08
-  Info:
-    - The changelog is rewritten in plain words for players, and every version lists the mods it made required, optional, incompatible or removed.
----------------------------------------------------------------------------------------------------
 Version: 2.2.0
 Date: 2026-11-13
   Features:
-    - A save with the original air purifier helper switches to this mod without leftovers on its hidden surface.
+    - Saves with the original air purifier helper can switch to this mod.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-11-11
