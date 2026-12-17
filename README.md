@@ -1,25 +1,45 @@
-# kr-air-purifier-helper-updated
+> Players: the description, downloads and discussion are on the [mod portal page](https://mods.factorio.com/mod/kr-air-purifier-helper-updated).
 
-> Fork of [Krastorio 2 - air purifier helper](https://mods.factorio.com/mod/kr-air-purifier-helper) by Quezler,
-> updated for Factorio 2.1 and published as `kr-air-purifier-helper-updated`. All credit for the mod goes to Quezler.
-> The original lives in [Quezler/glutenfree](https://github.com/Quezler/glutenfree) (`mods_2.0/076_kr-air-purifier-helper`);
-> `master` up to the tag `v2.0.6` is that folder as it is.
+# Krastorio 2 - air purifier helper Updated
 
-The fork changes what 2.1 needs; the list is in [changelog.txt](changelog.txt).
+Source of the `kr-air-purifier-helper-updated` mod for Factorio 2.1.
 
-## Switching from the original
+## Upstream
 
-Remove Krastorio 2 - air purifier helper and install this mod: the two do not load together. The mod finds the air
-purifiers already built when it is added to a save.
+A fork of [Krastorio 2 - air purifier helper](https://mods.factorio.com/mod/kr-air-purifier-helper) by Quezler. The original lives in [Quezler/glutenfree](https://github.com/Quezler/glutenfree) (`mods_2.0/076_kr-air-purifier-helper`). The base is that folder at release 2.0.6, tagged `v2.0.6`. The fork ports the mod to Factorio 2.1 and lets saves with `kr-air-purifier-helper` switch over (`migrates_from` in `info.json`, `migrated_storage.lua`). Gameplay is unchanged.
+
+## How it works
+
+`data.lua` adds a hidden planet named after the mod and asserts that some mod defines the `kr-air-purifier` furnace and the pollution filter item (`kr-pollution-filter`, or the unprefixed name from older ports).
+
+`control.lua` gives every air purifier a struct in `storage.structs`. On the mod's hidden surface it builds a `proxy-container` that points at the purifier's input inventory and an `assembling-machine-1` set to the wooden chest recipe, enabled by a red wire only while that input is empty:
+
+- Input empty: an `item-request-proxy` on the purifier asks construction robots for one filter.
+- Input holds a filter: the assembler gets two pieces of wood at half health, and `on_object_destroyed` of that stack fires when the filter runs out and the assembler starts crafting, which requests the next filter.
+
+No `on_tick` handler runs. Used filters are handled when the delivery proxy is destroyed. A construction robot whose position is over the purifier and whose cargo is empty takes them (usually the one that brought the clean filter). With no robot there, the proxy gets a removal plan. A robot with cargo leaves them until the next cycle. The script asserts at load that the wooden chest recipe is enabled and costs two wood, because the timer depends on it.
+
+A migrated save brings the original's hidden surface. `on_init` deletes it, then picks up every `kr-air-purifier` on all surfaces. An `item-request-proxy` for a filter that is already on a purifier is kept but not registered in `storage.deathrattles` (`ensure_a_proxy_is_requesting_filters` returns early), so that purifier stops being serviced after the delivery until it is rebuilt.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `shared.lua` | The mod name shared by both stages |
+| `data.lua` | The hidden planet, checks for the purifier and filter prototypes, the filter icon position on the purifier |
+| `control.lua` | Everything above |
+| `migrated_storage.lua` | Copy of `lua/migrated_storage.lua` from factorio-mod-tools. The check fails if it differs |
+| `locale/en/` | The name of the hidden planet |
+| `tools/portal/` | Mod portal page (`description.md`) and the script that publishes it |
+
+## Checks and releases
+
+Checks, the load test and releases run through [factorio-mod-tools](https://github.com/GreenTech-Solutions/factorio-mod-tools) (`.github/workflows/release.yml`). Run `factorio-mod-check` locally before a pull request. A pull request with a release-triggering commit needs a `changes/<name>.<type>` fragment or the `no-notes` label (details in the factorio-mod-tools README). The release workflow writes the version and `changelog.txt`, so do not edit them by hand.
 
 ## License
 
-MIT, as the original: [LICENSE](LICENSE). The original README follows.
+[MIT](./LICENSE), as the original.
 
----
+## Credits
 
-Air purifiers are neat and all, but bringing clean filters to them and getting the used filters back to a cleaning station is annoying.
-
-This mod makes it so that all air purifiers are serviced by construction robots, you'll be able to see any missing filters as alert, and you're also able to use this mod before you unlock logistic bots & requester chests, which is pretty neat if i say so myself.
-
-I would reccomend that you also use my [Pollution Tool](https://mods.factorio.com/mod/pollution-tool) mod, so you know how many you need for a given setup/selection.
+- Quezler, the author of Krastorio 2 - air purifier helper
