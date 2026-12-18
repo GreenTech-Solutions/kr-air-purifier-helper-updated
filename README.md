@@ -1,6 +1,6 @@
 > Players: the description, downloads and discussion are on the [mod portal page](https://mods.factorio.com/mod/kr-air-purifier-helper-updated).
 
-# Krastorio 2 - air purifier helper Updated
+# Krastorio 2 - Air Purifier Helper Updated
 
 Source of the `kr-air-purifier-helper-updated` mod for Factorio 2.1.
 
