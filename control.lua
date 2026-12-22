@@ -63,6 +63,7 @@ script.on_init(function()
   for _, surface in pairs(game.surfaces) do
     for _, entity in pairs(surface.find_entities_filtered({name = {"kr-air-purifier"}})) do
       mod.on_created_entity({entity = entity})
+      mod.try_to_take_out_used_filters(storage.structs[entity.unit_number])
     end
   end
 end)
@@ -156,14 +157,18 @@ local function ensure_a_proxy_is_requesting_filters(struct)
     }
   else
     local insert_plans = proxy.insert_plan
+    local already_requesting_filters = false
     for _, insert_plan in ipairs(insert_plans) do
       if insert_plan_requests_filters(insert_plan) then
-        return
+        already_requesting_filters = true
+        break
       end
     end
 
-    table.insert(insert_plans, new_insert_plan())
-    proxy.insert_plan = insert_plans
+    if not already_requesting_filters then
+      table.insert(insert_plans, new_insert_plan())
+      proxy.insert_plan = insert_plans
+    end
   end
 
   storage.deathrattles[script.register_on_object_destroyed(proxy)] = {struct_id = struct.id, name = "proxy"}
@@ -184,6 +189,23 @@ function mod.tick_struct(struct)
       storage.deathrattles[script.register_on_object_destroyed(struct.assembling_machine_input_stack.item)] = {struct_id = struct.id, name = "wood"}
   end
 end
+
+-- Rebuild structures from older saves that have no proxy or wood deathrattle yet.
+script.on_configuration_changed(function()
+  local tracked_structs = {}
+  for _, deathrattle in pairs(storage.deathrattles or {}) do
+    if deathrattle.name == "proxy" or deathrattle.name == "wood" then
+      tracked_structs[deathrattle.struct_id] = true
+    end
+  end
+
+  for struct_id, struct in pairs(storage.structs or {}) do
+    if not tracked_structs[struct_id] and struct.entity.valid then
+      mod.try_to_take_out_used_filters(struct)
+      mod.tick_struct(struct)
+    end
+  end
+end)
 
 function mod.try_to_take_out_used_filters(struct)
   if not struct.furnace_result_stack.valid_for_read then return end
