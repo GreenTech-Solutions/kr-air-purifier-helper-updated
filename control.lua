@@ -63,6 +63,7 @@ script.on_init(function()
   for _, surface in pairs(game.surfaces) do
     for _, entity in pairs(surface.find_entities_filtered({name = {"kr-air-purifier"}})) do
       mod.on_created_entity({entity = entity})
+      mod.try_to_take_out_used_filters(storage.structs[entity.unit_number])
     end
   end
 end)
@@ -200,6 +201,7 @@ script.on_configuration_changed(function()
 
   for struct_id, struct in pairs(storage.structs or {}) do
     if not tracked_structs[struct_id] and struct.entity.valid then
+      mod.try_to_take_out_used_filters(struct)
       mod.tick_struct(struct)
     end
   end
