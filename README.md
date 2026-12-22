@@ -30,7 +30,7 @@ A migrated save brings the original's hidden surface. `on_init` deletes it, then
 | `control.lua` | Everything above |
 | `migrated_storage.lua` | Copy of `lua/migrated_storage.lua` from factorio-mod-tools. The check fails if it differs |
 | `locale/en/` | The name of the hidden planet |
-| `tools/portal/` | Mod portal page (`description.md`), its gallery (`images/`) and the scripts that publish them |
+| `tools/portal/` | Mod portal page (`description.md`), its gallery (`images/`), the pictures in its text (`inline/`) and the scripts that publish them |
 
 ## Checks and releases
 
