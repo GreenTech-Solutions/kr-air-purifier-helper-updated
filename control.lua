@@ -189,6 +189,22 @@ function mod.tick_struct(struct)
   end
 end
 
+-- Rebuild structures from older saves that have no proxy or wood deathrattle yet.
+script.on_configuration_changed(function()
+  local tracked_structs = {}
+  for _, deathrattle in pairs(storage.deathrattles or {}) do
+    if deathrattle.name == "proxy" or deathrattle.name == "wood" then
+      tracked_structs[deathrattle.struct_id] = true
+    end
+  end
+
+  for struct_id, struct in pairs(storage.structs or {}) do
+    if not tracked_structs[struct_id] and struct.entity.valid then
+      mod.tick_struct(struct)
+    end
+  end
+end)
+
 function mod.try_to_take_out_used_filters(struct)
   if not struct.furnace_result_stack.valid_for_read then return end
 
