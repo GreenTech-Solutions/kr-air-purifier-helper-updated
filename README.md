@@ -17,9 +17,9 @@ A fork of [Krastorio 2 - air purifier helper](https://mods.factorio.com/mod/kr-a
 - Input empty: an `item-request-proxy` on the purifier asks construction robots for one filter.
 - Input holds a filter: the assembler gets two pieces of wood at half health, and `on_object_destroyed` of that stack fires when the filter runs out and the assembler starts crafting, which requests the next filter.
 
-No `on_tick` handler runs. Used filters are handled when the delivery proxy is destroyed. A construction robot whose position is over the purifier and whose cargo is empty takes them (usually the one that brought the clean filter). With no robot there, the proxy gets a removal plan. A robot with cargo leaves them until the next cycle. The script asserts at load that the wooden chest recipe is enabled and costs two wood, because the timer depends on it.
+No `on_tick` handler runs. Used filters are handled when the delivery proxy is destroyed, and when `on_init` or `on_configuration_changed` picks up a purifier. A construction robot whose position is over the purifier and whose cargo is empty takes them (usually the one that brought the clean filter). With no robot there, the proxy gets a removal plan. A robot with cargo leaves them until the next cycle. The script asserts at load that the wooden chest recipe is enabled and costs two wood, because the timer depends on it.
 
-A migrated save brings the original's hidden surface. `on_init` deletes it, then picks up every `kr-air-purifier` on all surfaces. An `item-request-proxy` for a filter that is already on a purifier is kept but not registered in `storage.deathrattles` (`ensure_a_proxy_is_requesting_filters` returns early), so that purifier stops being serviced after the delivery until it is rebuilt.
+A migrated save brings the original's hidden surface. `on_init` deletes it, then picks up every `kr-air-purifier` on all surfaces. An `item-request-proxy` for a filter that is already on a purifier is kept and registered in `storage.deathrattles`, and `on_configuration_changed` restarts purifiers from older saves that have neither a proxy nor a wood entry there.
 
 ## Layout
 
