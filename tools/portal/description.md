@@ -2,6 +2,8 @@
 
 Construction robots bring a clean Pollution filter to your air purifier when its input slot is empty. When they bring the next one, they usually take the Used pollution filter back to storage. You do not need requester chests or logistic robots. Keep clean filters in the logistic network that covers your purifiers.
 
+![Construction robots bring filters to air purifiers](https://raw.githubusercontent.com/GreenTech-Solutions/kr-air-purifier-helper-updated/master/tools/portal/inline/robots-bring-filters.jpg)
+
 If the network runs out of clean filters, the request stays open until a clean filter is available in the network.
 
 This is a fork of [Krastorio 2 - air purifier helper](https://mods.factorio.com/mod/kr-air-purifier-helper) by Quezler. I ported it to Factorio 2.1.
