@@ -156,14 +156,18 @@ local function ensure_a_proxy_is_requesting_filters(struct)
     }
   else
     local insert_plans = proxy.insert_plan
+    local already_requesting_filters = false
     for _, insert_plan in ipairs(insert_plans) do
       if insert_plan_requests_filters(insert_plan) then
-        return
+        already_requesting_filters = true
+        break
       end
     end
 
-    table.insert(insert_plans, new_insert_plan())
-    proxy.insert_plan = insert_plans
+    if not already_requesting_filters then
+      table.insert(insert_plans, new_insert_plan())
+      proxy.insert_plan = insert_plans
+    end
   end
 
   storage.deathrattles[script.register_on_object_destroyed(proxy)] = {struct_id = struct.id, name = "proxy"}
